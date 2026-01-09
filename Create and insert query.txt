@@ -1,0 +1,83 @@
+DATABASE DESIGN & DATA
+
+Table 1: users
+CREATE TABLE users (
+  user_id INT PRIMARY KEY AUTO_INCREMENT,
+  user_name VARCHAR(80),
+  email VARCHAR(100),
+  city VARCHAR(50),
+  signup_date DATE,
+  account_status VARCHAR(20)
+);
+
+Insert Data
+INSERT INTO users (user_name, email, city, signup_date, account_status) VALUES
+('Amit', 'amit@gmail.com', 'Bangalore', '2023-01-10', 'Active'),
+('Riya', 'riya@gmail.com', 'Mumbai', '2023-01-15', 'Active'),
+('Kunal', 'kunal@gmail.com', 'Delhi', '2023-02-01', 'Inactive'),
+('Sneha', 'sneha@gmail.com', NULL, '2023-02-10', 'Active'),
+('Varun', 'varun@gmail.com', 'Pune', '2023-03-01', 'Active'),
+('Neha', NULL, 'Chennai', '2023-03-12', 'Inactive'),
+('Rohit', 'rohit@gmail.com', 'Bangalore', '2023-03-20', 'Active'),
+('Isha', 'isha@gmail.com', 'Delhi', '2023-04-05', 'Active'),
+('Manav', 'manav@gmail.com', 'Mumbai', '2023-04-20', 'Inactive'),
+('Pooja', 'pooja@gmail.com', NULL, '2023-05-01', 'Active');
+
+
+Table 2: subscriptions
+CREATE TABLE subscriptions (
+  subscription_id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT,
+  plan_type VARCHAR(30),
+  monthly_fee DECIMAL(8,2),
+  start_date DATE,
+  end_date DATE,
+  payment_status VARCHAR(20),
+  FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+INSERT INTO subscriptions 
+(user_id, plan_type, monthly_fee, start_date, end_date, payment_status) VALUES
+(1, 'Basic', 499, '2023-01-10', NULL, 'Paid'),
+(2, 'Pro', 999, '2023-01-15', NULL, 'Paid'),
+(3, 'Basic', 499, '2023-02-01', '2023-04-01', 'Failed'),
+(4, 'Pro', 999, '2023-02-10', NULL, 'Paid'),
+(5, 'Enterprise', 1999, '2023-03-01', NULL, 'Paid'),
+(6, 'Basic', 499, '2023-03-12', '2023-04-15', 'Failed'),
+(7, 'Pro', 999, '2023-03-20', NULL, 'Paid'),
+(8, 'Basic', 499, '2023-04-05', NULL, 'Paid'),
+(9, 'Pro', 999, '2023-04-20', '2023-06-01', 'Failed'),
+(10, 'Basic', 499, '2023-05-01', NULL, 'Paid');
+
+
+Table 3: usage_logs
+CREATE TABLE usage_logs (
+  log_id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT,
+  activity_date DATE,
+  activity_type VARCHAR(50),
+  duration_minutes INT,
+  FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+INSERT INTO usage_logs (user_id, activity_date, activity_type, duration_minutes) VALUES
+(1,'2023-06-01','Login',5),
+(1,'2023-06-01','Dashboard',20),
+(2,'2023-06-02','Login',4),
+(2,'2023-06-02','Reports',30),
+(3,'2023-06-03','Login',3),
+(4,'2023-06-03','Dashboard',25),
+(4,'2023-06-04','Reports',35),
+(5,'2023-06-05','Login',5),
+(6,'2023-06-05','Dashboard',10),
+(7,'2023-06-06','Reports',40),
+(8,'2023-06-07','Login',4),
+(8,'2023-06-07','Dashboard',18),
+(9,'2023-06-08','Login',3),
+(10,'2023-06-09','Reports',45),
+(1,'2023-06-10','Reports',50),
+(2,'2023-06-11','Dashboard',22),
+(5,'2023-06-12','Reports',60),
+(7,'2023-06-13','Login',5),
+(7,'2023-06-13','Dashboard',28),
+(8,'2023-06-14','Reports',33);
